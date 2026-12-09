@@ -839,5 +839,91 @@
     <span>Licensed &middot; Bonded &middot; Insured &nbsp;|&nbsp; WA Contractor Lic. #OUTERHE123AB</span>
   </div>
 </footer>
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true});
+  const btn=document.getElementById('menuBtn'), nav=document.getElementById('nav');
+  const isMobile=()=>window.matchMedia('(max-width:1080px)').matches;
+
+  btn.addEventListener('click',()=>{
+    const open=nav.classList.toggle('open');
+    btn.classList.toggle('open',open); document.body.classList.toggle('menu-open',open);
+    document.body.style.overflow=open?'hidden':'';
+    if(!open) closeAllSubs();
+  });
+
+  function closeAllSubs(){
+    nav.querySelectorAll('.nav-item.open').forEach(i=>{
+      i.classList.remove('open');
+      const t=i.querySelector('.nav-top'); if(t) t.setAttribute('aria-expanded','false');
+    });
+  }
+
+  // dropdown toggles: click on mobile (accordion), hover handles desktop via CSS
+  nav.querySelectorAll('.nav-top').forEach(top=>{
+    top.addEventListener('click',e=>{
+      if(!isMobile()){
+        // desktop: jump to the section this group represents
+        const first=top.parentElement.querySelector('.sub a');
+        if(first){ location.hash=first.getAttribute('href'); }
+        return;
+      }
+      e.preventDefault();
+      const item=top.parentElement;
+      const willOpen=!item.classList.contains('open');
+      closeAllSubs();
+      item.classList.toggle('open',willOpen);
+      top.setAttribute('aria-expanded',String(willOpen));
+    });
+  });
+
+  // close menu when any link is chosen
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    nav.classList.remove('open'); btn.classList.remove('open'); document.body.classList.remove('menu-open');
+    document.body.style.overflow=''; closeAllSubs();
+  }));
+
+  // esc closes
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      nav.classList.remove('open'); btn.classList.remove('open'); document.body.classList.remove('menu-open');
+      document.body.style.overflow=''; closeAllSubs();
+    }
+  });
+
+  // reset state when crossing the breakpoint
+  addEventListener('resize',()=>{
+    if(!isMobile()){ nav.classList.remove('open'); btn.classList.remove('open'); document.body.classList.remove('menu-open'); document.body.style.overflow=''; closeAllSubs(); }
+  });
+
+
+
+
+
+  /* ---- Chat widget (SuperHome engine, Outerhome content) ---- */
+  addEventListener('DOMContentLoaded', function(){
+
+
+  });
+
+
+  
+
+
+  /* FAQ accordion */
+  addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.faq-q').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item=btn.closest('.faq-item');
+        var open=item.classList.contains('open');
+        item.classList.toggle('open', !open);
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+    });
+  });
+
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
